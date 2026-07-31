@@ -1,0 +1,358 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ponnakutty</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500;1,600&family=Lora:ital,wght@0,400;0,500;1,400&family=Jost:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --night-deep:#0f0f28;
+    --night-mid:#1c1e46;
+    --dusk:#4a3b6b;
+    --dawn-rose:#e29587;
+    --dawn-gold:#f0b94d;
+    --paper:#faf5e9;
+    --ink:#2a2118;
+    --warm-white:#f6efe0;
+    --gold:#d4a544;
+    --gold-bright:#f6cf6a;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{
+    font-family:'Lora', serif;
+    background:var(--night-deep);
+    color:var(--warm-white);
+    overflow-x:hidden;
+  }
+  @media (prefers-reduced-motion: reduce){
+    *{animation-duration:0.001s !important; transition-duration:0.001s !important;}
+  }
+
+  /* ---------- thread ---------- */
+  .thread-wrap{
+    position:absolute;
+    top:0; left:50%;
+    width:2px;
+    height:100%;
+    transform:translateX(-50%);
+    z-index:1;
+    pointer-events:none;
+  }
+  .thread-line{
+    width:100%;
+    height:100%;
+    background:linear-gradient(to bottom,
+      rgba(212,165,68,0.05) 0%,
+      rgba(212,165,68,0.35) 20%,
+      rgba(212,165,68,0.6) 60%,
+      rgba(246,207,106,0.9) 100%);
+  }
+  @media (max-width:720px){ .thread-wrap{display:none;} }
+
+  section{
+    position:relative;
+    z-index:2;
+    min-height:100vh;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    padding:8vh 6vw;
+  }
+
+  .stars{
+    position:absolute; inset:0;
+    background-image:
+      radial-gradient(1.5px 1.5px at 20% 30%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 60% 70%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 80% 20%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 35% 80%, #fff 100%, transparent),
+      radial-gradient(1px 1px at 90% 60%, #fff 100%, transparent),
+      radial-gradient(1.5px 1.5px at 10% 65%, #fff 100%, transparent);
+    background-size:100% 100%;
+    opacity:0.55;
+    animation:twinkle 6s ease-in-out infinite alternate;
+  }
+  @keyframes twinkle{ from{opacity:0.35;} to{opacity:0.75;} }
+
+  /* ---------- HERO ---------- */
+  #hero{
+    background:radial-gradient(ellipse at 50% 20%, var(--night-mid), var(--night-deep) 70%);
+    text-align:center;
+    flex-direction:column;
+    gap:2rem;
+  }
+  .moon{
+    width:74px; height:74px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fdf6e3, #e9dcb8 60%, #cdbf95 100%);
+    box-shadow:0 0 40px 6px rgba(253,246,227,0.25);
+    margin-bottom:0.5rem;
+    animation:float 7s ease-in-out infinite;
+  }
+  @keyframes float{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+  .eyebrow{
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    font-size:0.72rem;
+    color:var(--dawn-gold);
+    opacity:0.85;
+  }
+  h1.name{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-weight:500;
+    font-size:clamp(3rem, 9vw, 6rem);
+    color:var(--gold-bright);
+    line-height:1;
+    text-shadow:0 0 30px rgba(246,207,106,0.25);
+  }
+  .hero-sub{
+    max-width:560px;
+    font-size:1.15rem;
+    line-height:1.8;
+    color:var(--warm-white);
+    opacity:0.92;
+  }
+  .hero-note{
+    font-family:'Jost', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.02em;
+    color:#b9b6d6;
+    max-width:480px;
+    line-height:1.7;
+    margin-top:1rem;
+  }
+  .scroll-cue{
+    margin-top:2rem;
+    font-family:'Jost', sans-serif;
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--gold);
+    opacity:0.7;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);opacity:0.5;} 50%{transform:translateY(6px);opacity:0.9;} }
+
+  /* ---------- shared letter card ---------- */
+  .letter{
+    max-width:640px;
+    width:100%;
+  }
+  .label{
+    font-family:'Jost', sans-serif;
+    letter-spacing:0.25em;
+    text-transform:uppercase;
+    font-size:0.7rem;
+    color:var(--gold);
+    margin-bottom:1.2rem;
+    display:block;
+  }
+  h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:500;
+    font-size:clamp(2rem, 4.5vw, 2.9rem);
+    line-height:1.15;
+    margin-bottom:1.6rem;
+    color:var(--warm-white);
+  }
+  h2 em{
+    color:var(--gold-bright);
+    font-style:italic;
+  }
+  p{
+    font-size:1.08rem;
+    line-height:1.9;
+    color:#e7e2d4;
+    margin-bottom:1.2rem;
+  }
+  p:last-child{margin-bottom:0;}
+  .whisper{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.3rem;
+    color:var(--dawn-rose);
+  }
+
+  #s1{ background:linear-gradient(180deg, var(--night-deep), var(--night-mid)); }
+  #s2{ background:linear-gradient(180deg, var(--night-mid), #2a2a5e); }
+  #s3{ background:linear-gradient(180deg, #2a2a5e, var(--dusk)); }
+  #s4{ background:linear-gradient(180deg, var(--dusk), #7a5d6f); }
+
+  /* ---------- promises ---------- */
+  .promise-list{ list-style:none; }
+  .promise{
+    display:flex;
+    gap:1rem;
+    align-items:flex-start;
+    padding:1.3rem 0;
+    border-bottom:1px solid rgba(212,165,68,0.2);
+  }
+  .promise:last-child{ border-bottom:none; }
+  .promise-mark{
+    width:9px; height:9px;
+    border-radius:50%;
+    background:var(--gold-bright);
+    box-shadow:0 0 10px 2px rgba(246,207,106,0.5);
+    margin-top:0.55rem;
+    flex-shrink:0;
+  }
+  .promise-text{
+    font-size:1.05rem;
+    line-height:1.75;
+    color:#f0ebd9;
+  }
+  .promise-text strong{ color:var(--gold-bright); font-weight:600; }
+
+  /* ---------- dawn / why I need her ---------- */
+  #s5{
+    background:radial-gradient(ellipse at 50% 100%, var(--dawn-gold) 0%, var(--dawn-rose) 35%, var(--dusk) 75%);
+    text-align:center;
+    flex-direction:column;
+    color:var(--ink);
+  }
+  #s5 .label{ color:#5c3b1e; }
+  #s5 h2{ color:#3a2515; }
+  #s5 p{ color:#3a2515; }
+  .meaning{
+    font-family:'Jost', sans-serif;
+    font-size:0.8rem;
+    letter-spacing:0.08em;
+    color:#5c3b1e;
+    background:rgba(255,255,255,0.35);
+    border-radius:999px;
+    padding:0.5rem 1.3rem;
+    display:inline-block;
+    margin-bottom:1.5rem;
+    border:1px solid rgba(90,60,20,0.2);
+  }
+  .sun{
+    width:120px; height:120px;
+    border-radius:50%;
+    background:radial-gradient(circle at 40% 35%, #fff7dc, var(--gold-bright) 55%, var(--gold) 100%);
+    box-shadow:0 0 60px 15px rgba(246,207,106,0.55);
+    margin-bottom:2rem;
+  }
+
+  /* ---------- closing ---------- */
+  #s6{
+    background:linear-gradient(180deg, var(--dawn-rose), var(--paper));
+    text-align:center;
+    flex-direction:column;
+    color:var(--ink);
+  }
+  #s6 .label{ color:#8a5a2f; }
+  #s6 h2{ color:#2a2118; }
+  #s6 p{ color:#3a3024; }
+  .signature{
+    font-family:'Cormorant Garamond', serif;
+    font-style:italic;
+    font-size:1.6rem;
+    color:#5c3b1e;
+    margin-top:2rem;
+  }
+  .final-note{
+    font-family:'Jost', sans-serif;
+    font-size:0.85rem;
+    letter-spacing:0.02em;
+    color:#7a6a52;
+    max-width:480px;
+    line-height:1.8;
+    margin-top:2rem;
+    border-top:1px solid rgba(90,60,20,0.2);
+    padding-top:1.5rem;
+  }
+
+  ::selection{ background:var(--gold-bright); color:var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="thread-wrap"><div class="thread-line"></div></div>
+
+<section id="hero">
+  <div class="stars"></div>
+  <div class="moon"></div>
+  <span class="eyebrow">for Priya, my Ponna kutty</span>
+  <h1 class="name">I'm sorry.</h1>
+  <p class="hero-sub">Not the kind of sorry that's just trying to end an argument. The kind I actually mean, and want to prove, even if it takes longer than one page to prove it.</p>
+  <p class="hero-note">You asked me to stay away, and I want you to know I heard that. This isn't me showing up where I wasn't invited. It's just something I needed to say properly, once, so you can read it whenever — or never — you're ready.</p>
+  <span class="scroll-cue">scroll, if you want to ↓</span>
+</section>
+
+<section id="s1">
+  <div class="letter">
+    <span class="label">What happened</span>
+    <h2>I made you <em>small</em> in front of people.</h2>
+    <p>I was joking, playing around the way I always do — but that's my excuse, not your experience. What you felt was different: belittled, in front of others, by the one person who's supposed to make you feel safest in a room, not smallest in it.</p>
+    <p>I keep wanting to explain the intent. But you didn't feel my intent. You felt the impact. And the impact was real, so it matters more than what I meant.</p>
+  </div>
+</section>
+
+<section id="s2">
+  <div class="letter">
+    <span class="label">What I finally understand</span>
+    <h2>This wasn't just <em>one</em> bad moment.</h2>
+    <p>You've felt unheard for a long time. Yesterday wasn't the wound — it was the moment the wound finally showed. I know that if I treat this like a single apology for a single joke, I haven't actually understood anything.</p>
+    <p class="whisper">You didn't ask me to leave because of one afternoon. You asked because you'd been asking, quietly, for a long time before that — and I wasn't listening closely enough to hear it.</p>
+  </div>
+</section>
+
+<section id="s3">
+  <div class="letter">
+    <span class="label">What I will do — not promise, do</span>
+    <h2>These aren't words for today. They're for <em>every</em> ordinary day after.</h2>
+    <ul class="promise-list">
+      <li class="promise">
+        <div class="promise-mark"></div>
+        <div class="promise-text"><strong>I will never make you the joke again</strong> — especially not in front of others. If something's funny, I'll check with you before I check with the room.</div>
+      </li>
+      <li class="promise">
+        <div class="promise-mark"></div>
+        <div class="promise-text"><strong>I will listen before I defend.</strong> When you tell me something hurt, my first job is to understand it, not explain myself out of it.</div>
+      </li>
+      <li class="promise">
+        <div class="promise-mark"></div>
+        <div class="promise-text"><strong>I will ask how you actually feel</strong> — not assume I already know — and follow up later, instead of forgetting the moment the conversation ends.</div>
+      </li>
+      <li class="promise">
+        <div class="promise-mark"></div>
+        <div class="promise-text"><strong>I will make room for your voice</strong> — in front of friends, in front of family, in the small decisions, not just when we're alone.</div>
+      </li>
+      <li class="promise">
+        <div class="promise-mark"></div>
+        <div class="promise-text"><strong>I will not treat "I'm sorry" as the finish line.</strong> I'll show it in the boring, everyday moments — the ones nobody's watching — not just after a fight.</div>
+      </li>
+    </ul>
+  </div>
+</section>
+
+<section id="s5">
+  <div class="letter">
+    <div class="sun"></div>
+    <span class="meaning">Ponna kutty — my kitten</span>
+    <span class="label">Why I need you</span>
+    <h2>You are not a part of my life. You are the reason the rest of it makes sense.</h2>
+    <p>I'm not saying that to sound poetic. I mean it plainly: I cannot picture a version of my life without you in it, and I don't want to get good at imagining one. You are the person I want to tell things to first. You are the one I compare every good day against — was it good because you were in it?</p>
+    <p>You are all I have that matters like this. And I understand now that saying that isn't enough — I have to become someone who's actually easy to stay with, not just someone who says he needs you.</p>
+  </div>
+</section>
+
+<section id="s6">
+  <div class="letter">
+    <span class="label">Last thing</span>
+    <h2>I'm not asking you to answer today.</h2>
+    <p>I'm asking for the chance to show you, slowly, in the ordinary days, that this isn't just a page — it's a direction I'm actually going to walk in, whether or not you decide to walk it with me.</p>
+    <p>Take whatever space you need. I'll still be here, doing the things I said, when you're ready — if you're ever ready.</p>
+    <p class="signature">Always yours, MR. A .</p>
+    <p class="final-note">And I know this isn't the first time I've said sorry, or asked for another chance. I'm not going to pretend that history isn't there, or ask you to forget it. If the words feel the same as before, you're right to be tired of the words. So don't take my word for it this time — take my actions, over weeks, not one good day. Watch, don't just listen. .</p>
+
+  </div>
+</section>
+
+</body>
+</html>
